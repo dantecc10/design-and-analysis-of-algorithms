@@ -30,10 +30,25 @@ team-project/
 │   ├── guion_y_diapositivas.md        # Estructura diapositiva por diapositiva con contenido y notas del orador
 │   └── plantilla_presentacion.md      # Diapositivas formateadas en Marp (exportables a PDF, PPTX o Canva)
 │
-└── src/                               # Soporte Computacional y Evidencia Empírica
-    ├── fontanero_solvers.py           # Algoritmos: Fuerza Bruta, Voraz SPT, Backtracking, Pesos y Paralelo
-    └── benchmark.py                   # Script de evaluación empírica de tiempos de ejecución y calidad
+├── src/                               # Soporte Computacional y Evidencia Empírica (Python)
+│   ├── fontanero_solvers.py           # Algoritmos: Fuerza Bruta, Voraz SPT, Backtracking, Pesos y Paralelo
+│   ├── tsp_solvers.py                 # Algoritmos para el Agente Viajero (referencia de Ramificación y Poda)
+│   └── benchmark.py                   # Script de evaluación empírica de tiempos de ejecución y calidad
+│
+└── code/                              # Implementación C++ de Yoshua + documentación de la revisión
+    ├── Adán_Pérez_Yoshua_Rameli 1.zip # Fuentes C++17, ejecutable y reporte individual
+    ├── documentacion_tecnica_cpp.md   # Revisión técnica: arquitectura, complejidades, Python ↔ C++
+    ├── guia_exposicion_cpp.md         # Guion de exposición diapositiva por diapositiva + Q&A
+    └── plantilla_diapositivas_cpp.md  # Diapositivas Marp con diagramas Mermaid (exportables a PDF)
 ```
+
+### Documentación del código C++ de Yoshua
+
+Los tres archivos en `code/` documentan y preparan para exponer la implementación en C++17 paralela a `src/`:
+
+* [Documentación técnica](code/documentacion_tecnica_cpp.md): inventario, modelo objetivo, análisis por archivo, complejidades paso a paso, correspondencia Python ↔ C++, recomendaciones de revisión y verificación cruzada (40 instancias contra la fuerza bruta de Python). Incluye 5 diagramas Mermaid.
+* [Guion de exposición](code/guia_exposicion_cpp.md): 14 diapositivas con notas del orador, demostración en vivo, preguntas frecuentes y checklist. Incluye 10 diagramas Mermaid.
+* [Plantilla Marp](code/plantilla_diapositivas_cpp.md): diapositivas listas para exportar con `npx @marp-team/marp-cli plantilla_diapositivas_cpp.md --pdf -o Presentacion_Codigo_CPP.pdf`.
 
 ---
 
@@ -51,6 +66,7 @@ team-project/
    * 6 referencias bibliográficas canónicas (Guerequeta & Vallecillo, Brassard & Bratley, Cormen, Smith, Pinedo, Garey & Johnson).
 3. **Código de algoritmos y benchmark funcional:** [fontanero_solvers.py](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/src/fontanero_solvers.py) y [benchmark.py](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/src/benchmark.py) ejecutados con éxito, comprobando que el método voraz resuelve 100,000 tareas en 54 milisegundos.
 4. **Guion y diapositivas preparadas:** [guion_y_diapositivas.md](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/presentacion/guion_y_diapositivas.md) y [plantilla_presentacion.md](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/presentacion/plantilla_presentacion.md) listos con 13 diapositivas y guion de exposición.
+5. **Código C++ de Yoshua revisado y documentado:** [documentacion_tecnica_cpp.md](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/code/documentacion_tecnica_cpp.md), [guia_exposicion_cpp.md](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/code/guia_exposicion_cpp.md) y [plantilla_diapositivas_cpp.md](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/code/plantilla_diapositivas_cpp.md): revisión técnica, guion y diapositivas con diagramas Mermaid, validados compilando con GCC 13.3.0 y contrastando 40 instancias aleatorias contra Python.
 
 ### Lo que le corresponde realizar a tu compañero:
 1. **Revisar [PLAN_DE_TRABAJO.md](file:///media/darkseid/DATA/Repos/design-and-analysis-of-algorithms/team-project/PLAN_DE_TRABAJO.md)** para entender el checklist y las responsabilidades.
