@@ -83,6 +83,7 @@ Para regenerar el código numerado y el PDF de la documentación:
 cd ../reporte/codigo_python
 python3 generate_code.py
 python3 compilar_reporte.py
+npx @marp-team/marp-cli plantilla_diapositivas_python.md --pdf --allow-local-files -o Presentacion_Codigo_Python.pdf
 ```
 
 ---
@@ -142,6 +143,8 @@ El cronómetro rodea únicamente `func(*args)`. La generación de instancias y l
 |---|---|
 | `REPORT.md` | Explicación completa, con comandos, ejecución real y diagramas. |
 | `CODE.md` | Código de los siete archivos numerado línea por línea e índice de funciones. |
+| `plantilla_diapositivas_python.md` | 12 diapositivas Marp: problema, solvers, comandos, evidencia y conclusión. |
+| `Presentacion_Codigo_Python.pdf` | Diapositivas ya exportadas para proyectar. |
 | `GUIA_ESTUDIO.md` | Preguntas y respuestas para la defensa. |
 | `evidencia_benchmark.txt` | Salida cruda del benchmark. |
 | `src/solver_*.py` | Cinco runners independientes, uno por algoritmo. |

@@ -585,8 +585,9 @@ cd ../code
 g++ -std=c++17 -Wall -Wextra -O2 main.cpp voraz.cpp backtracking.cpp ramificacion_poda.cpp -o fd
 printf '5\n15 8 30 10 5\n' | ./fd
 
-cd ../reporte
+cd ../reporte/codigo_python
 python3 compilar_reporte.py
+npx @marp-team/marp-cli plantilla_diapositivas_python.md --pdf --allow-local-files -o Presentacion_Codigo_Python.pdf
 ```
 
 Las ejecuciones se hicieron desde `team-project/src` porque los runners importan los solvers por nombre de módulo. El PDF de este reporte se genera con `pandoc` y `xelatex` desde `team-project/reporte/codigo_python/`.

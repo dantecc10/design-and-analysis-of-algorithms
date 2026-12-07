@@ -32,8 +32,10 @@ team-project/
 │   ├── diagramas/                     # Fuentes .mmd y PNG de las 4 figuras del reporte
 │   └── codigo_python/                 # Reporte y guías para exponer los solvers Python
 │       ├── REPORT.md                  # Reporte completo: 11 secciones, sin bitácora
-│       ├── Reporte_Codigo_Python.pdf  # PDF generado con 4 diagramas Mermaid
-│       ├── CODE.md                    # Código numerado de los dos archivos + índice de funciones
+│       ├── Reporte_Codigo_Python.pdf  # PDF del reporte, con 4 diagramas Mermaid
+│       ├── plantilla_diapositivas_python.md  # 12 diapositivas Marp para exponer
+│       ├── Presentacion_Codigo_Python.pdf    # Diapositivas exportadas
+│       ├── CODE.md                    # Código numerado de siete archivos + índice de funciones
 │       ├── GUIA_ESTUDIO.md            # Preguntas y respuestas para la defensa
 │       ├── GUIA_DE_USO.md             # Comandos, guion de 6 minutos y fallos típicos
 │       ├── generate_code.py           # Regenera CODE.md desde las fuentes
@@ -85,7 +87,7 @@ cd ../reporte && python3 compilar_reporte.py   # requiere pandoc, xelatex y npx
 
 ### Reporte y guías del código Python
 
-Nuevo conjunto en [`reporte/codigo_python/`](reporte/codigo_python/), preparado para **exponer los solvers de Python** siguiendo el estilo de los reportes de Sistemas Operativos II: [`REPORT.md`](reporte/codigo_python/REPORT.md) (11 secciones, con comandos de ejecución, salida real, fragmentos explicados, diagramas Mermaid y sin bitácora), [`CODE.md`](reporte/codigo_python/CODE.md) con el código numerado, [`GUIA_ESTUDIO.md`](reporte/codigo_python/GUIA_ESTUDIO.md) y [`GUIA_DE_USO.md`](reporte/codigo_python/GUIA_DE_USO.md) con el guion de 6 minutos. Cada solver tiene además su propio ejecutable en `src/` (`solver_fuerza_bruta.py`, `solver_voraz.py`, `solver_backtracking.py`, `solver_smith.py`, `solver_multiples.py`), que se llama con las duraciones como argumentos. El PDF se regenera con `python3 compilar_reporte.py` dentro de esa carpeta.
+Nuevo conjunto en [`reporte/codigo_python/`](reporte/codigo_python/), preparado para **exponer los solvers de Python** siguiendo el estilo de los reportes de Sistemas Operativos II: [`REPORT.md`](reporte/codigo_python/REPORT.md) (11 secciones, con comandos de ejecución, salida real, fragmentos explicados, diagramas Mermaid y sin bitácora), [`CODE.md`](reporte/codigo_python/CODE.md) con el código numerado, [`GUIA_ESTUDIO.md`](reporte/codigo_python/GUIA_ESTUDIO.md) y [`GUIA_DE_USO.md`](reporte/codigo_python/GUIA_DE_USO.md) con el guion de 6 minutos. Cada solver tiene además su propio ejecutable en `src/` (`solver_fuerza_bruta.py`, `solver_voraz.py`, `solver_backtracking.py`, `solver_smith.py`, `solver_multiples.py`), que se llama con las duraciones como argumentos. Incluye además [12 diapositivas Marp](reporte/codigo_python/plantilla_diapositivas_python.md) y su [PDF para proyectar](reporte/codigo_python/Presentacion_Codigo_Python.pdf). El PDF del reporte se regenera con `python3 compilar_reporte.py` y el de diapositivas con `npx @marp-team/marp-cli plantilla_diapositivas_python.md --pdf --allow-local-files -o Presentacion_Codigo_Python.pdf`, desde esa misma carpeta.
 
 ### Documentación del código C++ de Yoshua
 
