@@ -277,8 +277,6 @@ xychart-beta
 
 ```bash
 cd team-project/code
-unzip -o "Adán_Pérez_Yoshua_Rameli 1.zip" -d /tmp/yoshua
-cd "/tmp/yoshua/Adаn_PВrez_Yoshua_Rameli"
 g++ -std=c++17 -Wall -Wextra -O2 main.cpp voraz.cpp \
     backtracking.cpp ramificacion_poda.cpp -o fd
 printf '5\n15 8 30 10 5\n' | ./fd

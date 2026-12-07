@@ -36,10 +36,22 @@ team-project/
 │   └── benchmark.py                   # Script de evaluación empírica de tiempos de ejecución y calidad
 │
 └── code/                              # Implementación C++ de Yoshua + documentación de la revisión
-    ├── Adán_Pérez_Yoshua_Rameli 1.zip # Fuentes C++17, ejecutable y reporte individual
+    ├── Adán_Pérez_Yoshua_Rameli 1.zip # ZIP original: fuentes, ejecutable y reporte individual
+    ├── main.cpp                       # Entrada, cronómetro y despacho de las tres técnicas
+    ├── voraz.cpp                      # Regla SPT (Θ(n log n))
+    ├── backtracking.cpp               # Vuelta Atrás con poda por cota inferior
+    ├── ramificacion_poda.cpp          # Ramificación y Poda con cola de prioridad
     ├── documentacion_tecnica_cpp.md   # Revisión técnica: arquitectura, complejidades, Python ↔ C++
     ├── guia_exposicion_cpp.md         # Guion de exposición diapositiva por diapositiva + Q&A
     └── plantilla_diapositivas_cpp.md  # Diapositivas Marp con diagramas Mermaid (exportables a PDF)
+```
+
+Los `.cpp` están descomprimidos en `code/` para compilarlos directamente:
+
+```bash
+cd team-project/code
+g++ -std=c++17 -Wall -Wextra -O2 main.cpp voraz.cpp backtracking.cpp ramificacion_poda.cpp -o fd
+printf '5\n15 8 30 10 5\n' | ./fd
 ```
 
 ### Documentación del código C++ de Yoshua

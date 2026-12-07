@@ -446,6 +446,17 @@ for (int t : mejor) { acumulado += t; mejorCosto += acumulado; }
 
 ### 8.1 Compilación
 
+Los cuatro `.cpp` ya están descomprimidos en `team-project/code/`, así que pueden compilarse directamente:
+
+```bash
+cd team-project/code
+g++ -std=c++17 -Wall -Wextra -O2 \
+    main.cpp voraz.cpp backtracking.cpp ramificacion_poda.cpp \
+    -o FontaneroDiligente
+```
+
+Si solo se dispone del ZIP original:
+
 ```bash
 cd team-project/code
 unzip -o "Adán_Pérez_Yoshua_Rameli 1.zip" -d /tmp/yoshua
