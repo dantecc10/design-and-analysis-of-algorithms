@@ -48,7 +48,12 @@ team-project/
 │   ├── fontanero_solvers.py           # Algoritmos: Fuerza Bruta, Voraz SPT, Backtracking, Pesos y Paralelo
 │   ├── tsp_solvers.py                 # Algoritmos para el Agente Viajero (referencia de Ramificación y Poda)
 │   ├── benchmark.py                   # Script de evaluación empírica de tiempos de ejecución y calidad
-│   └── benchmark_reporte.py           # Benchmark del reporte: 5 solvers, 5 repeticiones, mediana y oráculos
+│   ├── benchmark_reporte.py           # Benchmark del reporte: 5 solvers, 5 repeticiones, mediana y oráculos
+│   ├── solver_fuerza_bruta.py         # Runner CLI: python3 solver_fuerza_bruta.py 15 8 30 10 5
+│   ├── solver_voraz.py                # Runner CLI del voraz SPT
+│   ├── solver_backtracking.py         # Runner CLI de la vuelta atrás
+│   ├── solver_smith.py                # Runner CLI de la regla de Smith (--pesos)
+│   └── solver_multiples.py            # Runner CLI de múltiples fontaneros (-m)
 │
 └── code/                              # Implementación C++ de Yoshua + documentación de la revisión
     ├── Adán_Pérez_Yoshua_Rameli 1.zip # ZIP original: fuentes, ejecutable y reporte individual
@@ -80,7 +85,7 @@ cd ../reporte && python3 compilar_reporte.py   # requiere pandoc, xelatex y npx
 
 ### Reporte y guías del código Python
 
-Nuevo conjunto en [`reporte/codigo_python/`](reporte/codigo_python/), preparado para **exponer los solvers de Python** siguiendo el estilo de los reportes de Sistemas Operativos II: [`REPORT.md`](reporte/codigo_python/REPORT.md) (11 secciones, con comandos de ejecución, salida real, fragmentos explicados, diagramas Mermaid y sin bitácora), [`CODE.md`](reporte/codigo_python/CODE.md) con el código numerado, [`GUIA_ESTUDIO.md`](reporte/codigo_python/GUIA_ESTUDIO.md) y [`GUIA_DE_USO.md`](reporte/codigo_python/GUIA_DE_USO.md) con el guion de 6 minutos. El PDF se regenera con `python3 compilar_reporte.py` dentro de esa carpeta.
+Nuevo conjunto en [`reporte/codigo_python/`](reporte/codigo_python/), preparado para **exponer los solvers de Python** siguiendo el estilo de los reportes de Sistemas Operativos II: [`REPORT.md`](reporte/codigo_python/REPORT.md) (11 secciones, con comandos de ejecución, salida real, fragmentos explicados, diagramas Mermaid y sin bitácora), [`CODE.md`](reporte/codigo_python/CODE.md) con el código numerado, [`GUIA_ESTUDIO.md`](reporte/codigo_python/GUIA_ESTUDIO.md) y [`GUIA_DE_USO.md`](reporte/codigo_python/GUIA_DE_USO.md) con el guion de 6 minutos. Cada solver tiene además su propio ejecutable en `src/` (`solver_fuerza_bruta.py`, `solver_voraz.py`, `solver_backtracking.py`, `solver_smith.py`, `solver_multiples.py`), que se llama con las duraciones como argumentos. El PDF se regenera con `python3 compilar_reporte.py` dentro de esa carpeta.
 
 ### Documentación del código C++ de Yoshua
 

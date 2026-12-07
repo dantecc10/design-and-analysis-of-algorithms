@@ -45,12 +45,18 @@ La estrategia seguida fue conservar los cinco solvers ya escritos en `src/fontan
 - Instancias: semilla `42`, cinco repeticiones por celda, mediana de las cinco muestras.
 - Entradas deterministas: duraciones en `[5.0, 120.0]` minutos y prioridades en `[1.0, 5.0]`.
 - Tamaños: `n = 4, 5, 6, 8, 10` para los cinco algoritmos; `n = 20, 30, 100, 1000, 10000, 100000` solo para los polinomiales.
-- Ejecución del solver suelto (sin argumentos, se llama desde Python):
+- Ejecución de un solver suelto. Hay **un script por algoritmo** en `src/`, cada uno con su propio `main` y `argparse`:
 
 ```bash
 cd team-project/src
-python3 -c "from fontanero_solvers import voraz_fontanero; print(voraz_fontanero([15.0, 8.0, 30.0, 10.0, 5.0]))"
+python3 solver_voraz.py 15 8 30 10 5
+python3 solver_fuerza_bruta.py 15 8 30 10 5
+python3 solver_backtracking.py 15 8 30 10 5
+python3 solver_smith.py 15 8 30 10 5 --pesos 1 3 2 1 5
+python3 solver_multiples.py 15 8 30 10 5 -m 2
 ```
+
+- Los runners solo importan `fontanero_solvers.py`; no modifican los algoritmos. Smith exige `--pesos` y el caso paralelo acepta `-m` con valor por defecto 2.
 
 - Ejecución del benchmark completo:
 
@@ -395,20 +401,29 @@ g++ -std=c++17 -Wall -Wextra -O2 main.cpp voraz.cpp backtracking.cpp ramificacio
 printf '5\n15 8 30 10 5\n' | ./fd
 ```
 
-Ejecución de un solver suelto:
+Ejecución de un solver suelto, uno por uno:
 
 ```bash
 cd team-project/src
-python3 -c "from fontanero_solvers import voraz_fontanero; print(voraz_fontanero([15.0, 8.0, 30.0, 10.0, 5.0]))"
+python3 solver_voraz.py 15 8 30 10 5
+python3 solver_fuerza_bruta.py 15 8 30 10 5
+python3 solver_backtracking.py 15 8 30 10 5
+python3 solver_smith.py 15 8 30 10 5 --pesos 1 3 2 1 5
+python3 solver_multiples.py 15 8 30 10 5 -m 2
 ```
 
-Salida real:
+Salida real del voraz:
 
 ```text
-(147.0, [3, 1, 0, 4, 2])
+Tecnica       : Voraz SPT (Theta(n log n))
+Entrada       : [15.0, 8.0, 30.0, 10.0, 5.0]
+Orden opto (indices) : [4, 1, 3, 0, 2]
+Duraciones en orden  : [5.0, 8.0, 10.0, 15.0, 30.0]
+Costo W(pi)   : 147.0 minutos
+Tiempo        : 0.0179 ms
 ```
 
-Se lee así: el costo mínimo es 147.0 minutos y el orden de atención son los índices 3, 1, 0, 4 y 2, que corresponden a las duraciones 5, 8, 10, 15 y 30.
+Se lee así: el costo mínimo es 147.0 minutos y el orden de atención son los índices 4, 1, 3, 0 y 2, que corresponden a las duraciones 5, 8, 10, 15 y 30. La fuerza bruta y la vuelta atrás imprimen la misma secuencia y el mismo costo; Smith imprime `Costo suma w_i*C_i : 261.0` y dos fontaneros `Costo suma C_j : 96.0`, que son objetivos distintos.
 
 Ejecución del benchmark completo:
 
@@ -557,7 +572,11 @@ Los cinco solvers de `fontanero_solvers.py` funcionan y sus resultados son verif
 
 ```bash
 cd team-project/src
-python3 -c "from fontanero_solvers import voraz_fontanero; print(voraz_fontanero([15.0, 8.0, 30.0, 10.0, 5.0]))"
+python3 solver_fuerza_bruta.py 15 8 30 10 5
+python3 solver_voraz.py 15 8 30 10 5
+python3 solver_backtracking.py 15 8 30 10 5
+python3 solver_smith.py 15 8 30 10 5 --pesos 1 3 2 1 5
+python3 solver_multiples.py 15 8 30 10 5 -m 2
 python3 benchmark_reporte.py
 python3 benchmark_reporte.py | tee ../reporte/evidencia_benchmark.txt
 python3 benchmark.py
@@ -570,4 +589,4 @@ cd ../reporte
 python3 compilar_reporte.py
 ```
 
-Las ejecuciones se hicieron desde `team-project/src` porque los solvers se importan por nombre de módulo. El PDF de este reporte se genera con `pandoc` y `xelatex` desde `team-project/reporte/codigo_python/`.
+Las ejecuciones se hicieron desde `team-project/src` porque los runners importan los solvers por nombre de módulo. El PDF de este reporte se genera con `pandoc` y `xelatex` desde `team-project/reporte/codigo_python/`.

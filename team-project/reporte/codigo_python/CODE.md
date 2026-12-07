@@ -185,6 +185,246 @@ Modulo de los cinco solvers del Fontanero Diligente
  176      return espera_total, asignaciones
 ```
 
+## src/solver_fuerza_bruta.py
+
+Runner independiente de la fuerza bruta
+
+```python
+   1  """Ejecutar la fuerza bruta del Fontanero Diligente.
+   2  
+   3  Uso: python3 solver_fuerza_bruta.py 15 8 30 10 5
+   4  Enumera las n! permutaciones y devuelve la de menor W(pi).
+   5  Aviso: crece como Theta(n * n!); a partir de n=11 puede tardar minutos.
+   6  """
+   7  
+   8  import argparse
+   9  import sys
+  10  import time
+  11  
+  12  from fontanero_solvers import fuerza_bruta_fontanero
+  13  
+  14  
+  15  def main() -> None:
+  16      parser = argparse.ArgumentParser(
+  17          description="Fuerza bruta: prueba todas las permutaciones de las duraciones."
+  18      )
+  19      parser.add_argument("tiempos", nargs="+", type=float,
+  20                          help="duraciones de las reparaciones en minutos")
+  21      args = parser.parse_args()
+  22  
+  23      if any(t <= 0 for t in args.tiempos):
+  24          parser.error("las duraciones deben ser positivas")
+  25      if len(args.tiempos) > 10:
+  26          print("Aviso: con n > 10 la fuerza bruta puede tardar minutos.",
+  27                file=sys.stderr)
+  28  
+  29      inicio = time.perf_counter()
+  30      costo, orden = fuerza_bruta_fontanero(args.tiempos)
+  31      elapsed = (time.perf_counter() - inicio) * 1000.0
+  32  
+  33      print("Tecnica       : Fuerza bruta (Theta(n * n!))")
+  34      print(f"Entrada       : {list(args.tiempos)}")
+  35      print(f"Orden opto (indices) : {orden}")
+  36      print(f"Duraciones en orden  : {[args.tiempos[i] for i in orden]}")
+  37      print(f"Costo W(pi)   : {costo:.1f} minutos")
+  38      print(f"Tiempo        : {elapsed:.4f} ms")
+  39  
+  40  
+  41  if __name__ == "__main__":
+  42      main()
+```
+
+## src/solver_voraz.py
+
+Runner independiente del voraz SPT
+
+```python
+   1  """Ejecutar el algoritmo voraz SPT del Fontanero Diligente.
+   2  
+   3  Uso: python3 solver_voraz.py 15 8 30 10 5
+   4  Ordena las reparaciones de menor a mayor duracion. Es el optimo exacto.
+   5  """
+   6  
+   7  import argparse
+   8  import time
+   9  
+  10  from fontanero_solvers import voraz_fontanero
+  11  
+  12  
+  13  def main() -> None:
+  14      parser = argparse.ArgumentParser(
+  15          description="Voraz SPT: ordena por duracion ascendente (optimo exacto)."
+  16      )
+  17      parser.add_argument("tiempos", nargs="+", type=float,
+  18                          help="duraciones de las reparaciones en minutos")
+  19      args = parser.parse_args()
+  20  
+  21      if any(t <= 0 for t in args.tiempos):
+  22          parser.error("las duraciones deben ser positivas")
+  23  
+  24      inicio = time.perf_counter()
+  25      costo, orden = voraz_fontanero(args.tiempos)
+  26      elapsed = (time.perf_counter() - inicio) * 1000.0
+  27  
+  28      print("Tecnica       : Voraz SPT (Theta(n log n))")
+  29      print(f"Entrada       : {list(args.tiempos)}")
+  30      print(f"Orden opto (indices) : {orden}")
+  31      print(f"Duraciones en orden  : {[args.tiempos[i] for i in orden]}")
+  32      print(f"Costo W(pi)   : {costo:.1f} minutos")
+  33      print(f"Tiempo        : {elapsed:.4f} ms")
+  34  
+  35  
+  36  if __name__ == "__main__":
+  37      main()
+```
+
+## src/solver_backtracking.py
+
+Runner independiente de la vuelta atras
+
+```python
+   1  """Ejecutar la vuelta atras con poda del Fontanero Diligente.
+   2  
+   3  Uso: python3 solver_backtracking.py 15 8 30 10 5
+   4  Parte de la solucion voraz y descarta ramas cuya cota no mejora el mejor costo.
+   5  """
+   6  
+   7  import argparse
+   8  import time
+   9  
+  10  from fontanero_solvers import backtracking_fontanero
+  11  
+  12  
+  13  def main() -> None:
+  14      parser = argparse.ArgumentParser(
+  15          description="Vuelta atras: busqueda DFS con poda por cota inferior."
+  16      )
+  17      parser.add_argument("tiempos", nargs="+", type=float,
+  18                          help="duraciones de las reparaciones en minutos")
+  19      args = parser.parse_args()
+  20  
+  21      if any(t <= 0 for t in args.tiempos):
+  22          parser.error("las duraciones deben ser positivas")
+  23  
+  24      inicio = time.perf_counter()
+  25      costo, orden = backtracking_fontanero(args.tiempos)
+  26      elapsed = (time.perf_counter() - inicio) * 1000.0
+  27  
+  28      print("Tecnica       : Vuelta atras con poda (O(n!) peor caso)")
+  29      print(f"Entrada       : {list(args.tiempos)}")
+  30      print(f"Orden opto (indices) : {orden}")
+  31      print(f"Duraciones en orden  : {[args.tiempos[i] for i in orden]}")
+  32      print(f"Costo W(pi)   : {costo:.1f} minutos")
+  33      print(f"Tiempo        : {elapsed:.4f} ms")
+  34  
+  35  
+  36  if __name__ == "__main__":
+  37      main()
+```
+
+## src/solver_smith.py
+
+Runner independiente de la regla de Smith
+
+```python
+   1  """Ejecutar la regla de Smith con clientes prioritarios.
+   2  
+   3  Uso: python3 solver_smith.py 15 8 30 10 5 --pesos 1 3 2 1 5
+   4  Ordena por t_i / w_i de menor a mayor. Minimiza la suma w_i * C_i,
+   5  que NO es el objetivo W(pi) del problema base.
+   6  """
+   7  
+   8  import argparse
+   9  import time
+  10  
+  11  from fontanero_solvers import voraz_fontanero_con_pesos
+  12  
+  13  
+  14  def main() -> None:
+  15      parser = argparse.ArgumentParser(
+  16          description="Regla de Smith: ordena por t_i / w_i (objetivo suma w_i*C_i)."
+  17      )
+  18      parser.add_argument("tiempos", nargs="+", type=float,
+  19                          help="duraciones de las reparaciones en minutos")
+  20      parser.add_argument("--pesos", nargs="+", type=float, required=True,
+  21                          help="prioridades de los clientes, una por duracion")
+  22      args = parser.parse_args()
+  23  
+  24      if any(t <= 0 for t in args.tiempos):
+  25          parser.error("las duraciones deben ser positivas")
+  26      if any(w <= 0 for w in args.pesos):
+  27          parser.error("los pesos deben ser positivos")
+  28      if len(args.pesos) != len(args.tiempos):
+  29          parser.error("debe haber un peso por cada duracion")
+  30  
+  31      inicio = time.perf_counter()
+  32      costo, orden = voraz_fontanero_con_pesos(args.tiempos, args.pesos)
+  33      elapsed = (time.perf_counter() - inicio) * 1000.0
+  34  
+  35      print("Tecnica       : Regla de Smith (Theta(n log n))")
+  36      print(f"Entrada       : {list(args.tiempos)}")
+  37      print(f"Pesos         : {args.pesos}")
+  38      print(f"Orden opto (indices) : {orden}")
+  39      print(f"Duraciones en orden  : {[args.tiempos[i] for i in orden]}")
+  40      print(f"Costo suma w_i*C_i : {costo:.1f}")
+  41      print(f"Tiempo        : {elapsed:.4f} ms")
+  42  
+  43  
+  44  if __name__ == "__main__":
+  45      main()
+```
+
+## src/solver_multiples.py
+
+Runner independiente de multiples fontaneros
+
+```python
+   1  """Ejecutar la generalizacion con multiples fontaneros.
+   2  
+   3  Uso: python3 solver_multiples.py 15 8 30 10 5 -m 2
+   4  Ordena por SPT y reparte en round-robin entre m cuadrillas. Minimiza
+   5  la suma de finalizaciones en maquinas paralelas, no W(pi).
+   6  """
+   7  
+   8  import argparse
+   9  import time
+  10  
+  11  from fontanero_solvers import voraz_multiples_fontaneros
+  12  
+  13  
+  14  def main() -> None:
+  15      parser = argparse.ArgumentParser(
+  16          description="Multiples fontaneros: SPT y reparto round-robin entre m cuadrillas."
+  17      )
+  18      parser.add_argument("tiempos", nargs="+", type=float,
+  19                          help="duraciones de las reparaciones en minutos")
+  20      parser.add_argument("-m", "--fontaneros", type=int, default=2,
+  21                          help="numero de cuadrillas (por defecto 2)")
+  22      args = parser.parse_args()
+  23  
+  24      if any(t <= 0 for t in args.tiempos):
+  25          parser.error("las duraciones deben ser positivas")
+  26      if args.fontaneros < 1:
+  27          parser.error("el numero de fontaneros debe ser al menos 1")
+  28  
+  29      inicio = time.perf_counter()
+  30      costo, asignaciones = voraz_multiples_fontaneros(args.tiempos, args.fontaneros)
+  31      elapsed = (time.perf_counter() - inicio) * 1000.0
+  32  
+  33      print("Tecnica       : Multiple fontanero (Theta(n log n))")
+  34      print(f"Entrada       : {list(args.tiempos)}")
+  35      print(f"Cuadrillas    : {args.fontaneros}")
+  36      for fontanero, tareas in asignaciones.items():
+  37          print(f"  Fontanero {fontanero}: indices {tareas} -> "
+  38                f"duraciones {[args.tiempos[i] for i in tareas]}")
+  39      print(f"Costo suma C_j : {costo:.1f} minutos")
+  40      print(f"Tiempo        : {elapsed:.4f} ms")
+  41  
+  42  
+  43  if __name__ == "__main__":
+  44      main()
+```
+
 ## src/benchmark_reporte.py
 
 Script de medicion, tablas y oraculos de optimalidad
@@ -402,6 +642,11 @@ Script de medicion, tablas y oraculos de optimalidad
 | `verificar_smith` | 75-87 | Oraculo por las n! permutaciones ponderadas |
 | `verificar_multiples` | 90-112 | Oraculo por las 2^n asignaciones con SPT interno |
 | `main` | 115-191 | Imprime entorno, cuatro tablas y verificacion |
+| `main (fuerza bruta)` | 15-42 | CLI de la fuerza bruta: lee tiempos y muestra el optimo |
+| `main (voraz)` | 13-37 | CLI del voraz SPT |
+| `main (vuelta atras)` | 13-37 | CLI de la vuelta atras con poda |
+| `main (Smith)` | 14-45 | CLI de Smith con --pesos |
+| `main (multiples)` | 14-44 | CLI de multiples fontaneros con -m |
 
 ## Funciones y modulos nativos utilizados
 
@@ -418,3 +663,5 @@ Script de medicion, tablas y oraculos de optimalidad
 | `platform.platform, processor, python_version` | Datos del entorno impresos al inicio. |
 | `os.cpu_count` | Numero de CPU logicas informadas en la cabecera. |
 | `float('inf')` | Valor inicial para la mejor solucion en los oraculos. |
+| `argparse` | Lee los tiempos y las opciones de los cinco runners. |
+| `sys.stderr` | Aviso de la fuerza bruta cuando n es grande. |

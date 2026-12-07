@@ -6,7 +6,7 @@ Guía práctica para ejecutar, entender y presentar los solvers de `team-project
 
 ## 0. Qué es, en 30 segundos
 
-Son **cinco funciones de Python** que deciden en qué orden atender reparaciones para que los clientes esperen lo menos posible:
+Son **cinco funciones de Python**, cada una con su propio script ejecutable, que deciden en qué orden atender reparaciones para que los clientes esperen lo menos posible:
 
 - **Fuerza bruta** prueba todos los órdenes posibles. Sirve como referencia, pero explota a partir de 10 tareas.
 - **Voraz SPT** ordena de menor a mayor duración. Es el óptimo exacto y tarda casi nada.
@@ -18,18 +18,31 @@ Todo se mide con `perf_counter`, cinco repeticiones y mediana, con semilla 42 pa
 
 ---
 
-## 1. Opción A — Probar un solver suelto (lo más rápido)
+## 1. Opción A — Ejecutar los solvers uno por uno
+
+Hay **un script por algoritmo**. Cada uno recibe las duraciones como argumentos y llama a la función correspondiente de `fontanero_solvers.py`:
 
 ```bash
 cd team-project/src
-python3 -c "from fontanero_solvers import voraz_fontanero; print(voraz_fontanero([15.0, 8.0, 30.0, 10.0, 5.0]))"
+python3 solver_fuerza_bruta.py 15 8 30 10 5
+python3 solver_voraz.py 15 8 30 10 5
+python3 solver_backtracking.py 15 8 30 10 5
+python3 solver_smith.py 15 8 30 10 5 --pesos 1 3 2 1 5
+python3 solver_multiples.py 15 8 30 10 5 -m 2
 ```
 
-Deberías ver:
+Deberías ver, en los tres primeros, el mismo orden y el mismo costo:
 
 ```text
-(147.0, [3, 1, 0, 4, 2])
+Tecnica       : Voraz SPT (Theta(n log n))
+Entrada       : [15.0, 8.0, 30.0, 10.0, 5.0]
+Orden opto (indices) : [4, 1, 3, 0, 2]
+Duraciones en orden  : [5.0, 8.0, 10.0, 15.0, 30.0]
+Costo W(pi)   : 147.0 minutos
+Tiempo        : 0.0179 ms
 ```
+
+Smith imprime `Costo suma w_i*C_i : 261.0` y dos fontaneros `Costo suma C_j : 96.0`; no son el mismo objetivo que `W(pi)`.
 
 Para probar los cinco a la vez:
 
@@ -77,7 +90,7 @@ python3 compilar_reporte.py
 ## 3. Guion de la presentación (6 minutos)
 
 1. **Abrir con el problema.** «Un fontanero tiene $n$ averías, atiende una a la vez y queremos que la espera total sea mínima». Mostrar que la primera tarea cuenta para todos los clientes.
-2. **Mostrar el código suelto.** Ejecutar el comando de la opción A y leer la salida: costo 147.0, orden `[3, 1, 0, 4, 2]`, que son las duraciones 5, 8, 10, 15, 30.
+2. **Mostrar el código suelto.** Ejecutar el comando de la opción A y leer la salida: costo 147.0, orden `[4, 1, 3, 0, 2]`, que son las duraciones 5, 8, 10, 15, 30.
 3. **Explicar el voraz.** Señalar las líneas 60-76: `sorted(enumerate(tiempos), key=lambda x: x[1])`. Decir que ordenar por duración es óptimo por el argumento de intercambio: corregir una inversión baja el costo en $a-b>0$.
 4. **Explicar la fuerza bruta y su límite.** Líneas 37-57: `itertools.permutations` genera $n!$ órdenes. Pasar al benchmark y mostrar que con $n=10$ tarda 2.002 s frente a 0.0016 ms del voraz.
 5. **Explicar la vuelta atrás y la cota.** Líneas 79-133: semilla voraz, `lb >= mejor` para podar. Recalcar que la cota es ajustada y que por eso la raíz se poda enseguida, aunque el peor caso siga siendo factorial.
@@ -128,6 +141,7 @@ El cronómetro rodea únicamente `func(*args)`. La generación de instancias y l
 | Archivo | Para qué sirve |
 |---|---|
 | `REPORT.md` | Explicación completa, con comandos, ejecución real y diagramas. |
-| `CODE.md` | Código de los dos archivos numerado línea por línea e índice de funciones. |
+| `CODE.md` | Código de los siete archivos numerado línea por línea e índice de funciones. |
 | `GUIA_ESTUDIO.md` | Preguntas y respuestas para la defensa. |
 | `evidencia_benchmark.txt` | Salida cruda del benchmark. |
+| `src/solver_*.py` | Cinco runners independientes, uno por algoritmo. |

@@ -11,6 +11,11 @@ CARPETA = Path(__file__).resolve().parent
 RAIZ = CARPETA.parents[1]
 FUENTES = [
     ("src/fontanero_solvers.py", "Modulo de los cinco solvers del Fontanero Diligente"),
+    ("src/solver_fuerza_bruta.py", "Runner independiente de la fuerza bruta"),
+    ("src/solver_voraz.py", "Runner independiente del voraz SPT"),
+    ("src/solver_backtracking.py", "Runner independiente de la vuelta atras"),
+    ("src/solver_smith.py", "Runner independiente de la regla de Smith"),
+    ("src/solver_multiples.py", "Runner independiente de multiples fontaneros"),
     ("src/benchmark_reporte.py", "Script de medicion, tablas y oraculos de optimalidad"),
 ]
 
@@ -30,6 +35,11 @@ FUNCIONES_PROPIAS = [
     ("verificar_smith", "75-87", "Oraculo por las n! permutaciones ponderadas"),
     ("verificar_multiples", "90-112", "Oraculo por las 2^n asignaciones con SPT interno"),
     ("main", "115-191", "Imprime entorno, cuatro tablas y verificacion"),
+    ("main (fuerza bruta)", "15-42", "CLI de la fuerza bruta: lee tiempos y muestra el optimo"),
+    ("main (voraz)", "13-37", "CLI del voraz SPT"),
+    ("main (vuelta atras)", "13-37", "CLI de la vuelta atras con poda"),
+    ("main (Smith)", "14-45", "CLI de Smith con --pesos"),
+    ("main (multiples)", "14-44", "CLI de multiples fontaneros con -m"),
 ]
 
 NATIVAS = [
@@ -44,6 +54,8 @@ NATIVAS = [
     ("platform.platform, processor, python_version", "Datos del entorno impresos al inicio."),
     ("os.cpu_count", "Numero de CPU logicas informadas en la cabecera."),
     ("float('inf')", "Valor inicial para la mejor solucion en los oraculos."),
+    ("argparse", "Lee los tiempos y las opciones de los cinco runners."),
+    ("sys.stderr", "Aviso de la fuerza bruta cuando n es grande."),
 ]
 
 

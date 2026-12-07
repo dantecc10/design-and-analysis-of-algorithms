@@ -30,18 +30,24 @@ La duración de la primera tarea cuenta para los $n$ clientes, la de la segunda 
 
 ### ¿Cómo llamo a un solver desde la terminal?
 
+Hay un script por algoritmo, que recibe las duraciones como argumentos:
+
 ```bash
 cd team-project/src
-python3 -c "from fontanero_solvers import voraz_fontanero; print(voraz_fontanero([15.0, 8.0, 30.0, 10.0, 5.0]))"
+python3 solver_voraz.py 15 8 30 10 5
+python3 solver_fuerza_bruta.py 15 8 30 10 5
+python3 solver_backtracking.py 15 8 30 10 5
+python3 solver_smith.py 15 8 30 10 5 --pesos 1 3 2 1 5
+python3 solver_multiples.py 15 8 30 10 5 -m 2
 ```
 
-Salida real: `(147.0, [3, 1, 0, 4, 2])`. El primero es el costo; el segundo, los **índices** de las tareas en orden de atención.
+Salida real del voraz: `Costo W(pi) : 147.0 minutos` y `Orden opto (indices) : [4, 1, 3, 0, 2]`. El costo es el primero y el orden son los **índices** de las tareas en atención.
 
 ---
 
-### ¿Qué significa el orden `[3, 1, 0, 4, 2]`?
+### ¿Qué significa el orden `[4, 1, 3, 0, 2]`?
 
-Que se atienden las duraciones de la posición 3, luego la 1, la 0, la 4 y la 2 del arreglo original. Para `[15, 8, 30, 10, 5]` eso es `5, 8, 10, 15, 30`. El código devuelve índices y no duraciones para no perder la identidad de las tareas cuando hay tiempos repetidos.
+Que se atienden las duraciones de la posición 4, luego la 1, la 3, la 0 y la 2 del arreglo original. Para `[15, 8, 30, 10, 5]` eso es `5, 8, 10, 15, 30`. El código devuelve índices y no duraciones para no perder la identidad de las tareas cuando hay tiempos repetidos.
 
 ---
 
@@ -127,7 +133,9 @@ Con $n=10$, la fuerza bruta tarda 2.002 s y el voraz 0.0016 ms, una diferencia d
 
 ```bash
 cd team-project/src
-python3 -c "from fontanero_solvers import voraz_fontanero; print(voraz_fontanero([15.0, 8.0, 30.0, 10.0, 5.0]))"
+python3 solver_voraz.py 15 8 30 10 5
+python3 solver_smith.py 15 8 30 10 5 --pesos 1 3 2 1 5
+python3 solver_multiples.py 15 8 30 10 5 -m 2
 python3 benchmark_reporte.py
 
 cd ../reporte/codigo_python
