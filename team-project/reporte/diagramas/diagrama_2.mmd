@@ -1,0 +1,10 @@
+flowchart TD
+    A["Generar instancia<br/>semilla 42+n"] --> B["5 llamadas al solver"]
+    B --> C["Mediana de perf_counter"]
+    C --> D["Tabla de tiempos"]
+    A --> E["Oraculo exhaustivo<br/>n! o 2^n"]
+    E --> F{"costo solver<br/>= optimo?"}
+    F -->|"si"| G["Validado"]
+    F -->|"no"| H["Revisar implementacion"]
+    classDef ok fill:#e6ffe6,stroke:#27ae60,color:#000;
+    class G ok;

@@ -1,0 +1,10 @@
+flowchart LR
+    A["fontanero_solvers.py<br/>5 solvers"] --> B["benchmark_reporte.py"]
+    S["Semilla 42<br/>5 repeticiones"] --> B
+    B --> C["Tablas Markdown<br/>+ mediana"]
+    B --> D["Verificacion<br/>exhaustiva"]
+    C --> E["evidencia_benchmark.txt"]
+    D --> E
+    E --> F["reporte_comparativo_python.md"]
+    classDef core fill:#fff4e6,stroke:#c47f00,color:#000;
+    class B,C,D,E,F core;

@@ -24,7 +24,12 @@ team-project/
 ├── reporte/                           # Entregable 1: Reporte de Investigación Escrito (20%)
 │   ├── reporte_investigacion.md       # Documento formal completo con rigor matemático y demostraciones
 │   ├── reporte_base_yoshua.md         # Insumo en Markdown limpio para el trabajo de Yoshua
-│   └── compilacion_pdf.md             # Instrucciones para compilar el reporte a 'Reporte_Investigacion.pdf'
+│   ├── compilacion_pdf.md             # Instrucciones para compilar el reporte a 'Reporte_Investigacion.pdf'
+│   ├── reporte_comparativo_python.md  # Reporte comparativo de los 5 solvers Python (ambos autores)
+│   ├── Reporte_Comparativo_Python.pdf # PDF generado con Pandoc + XeLaTeX
+│   ├── evidencia_benchmark.txt        # Transcripción real de la ejecución del benchmark
+│   ├── compilar_reporte.py            # Convierte Mermaid a PNG y compila el PDF
+│   └── diagramas/                     # Fuentes .mmd y PNG de las 4 figuras del reporte
 │
 ├── presentacion/                      # Entregable 2: Material para la Exposición Oral (10%)
 │   ├── guion_y_diapositivas.md        # Estructura diapositiva por diapositiva con contenido y notas del orador
@@ -33,7 +38,8 @@ team-project/
 ├── src/                               # Soporte Computacional y Evidencia Empírica (Python)
 │   ├── fontanero_solvers.py           # Algoritmos: Fuerza Bruta, Voraz SPT, Backtracking, Pesos y Paralelo
 │   ├── tsp_solvers.py                 # Algoritmos para el Agente Viajero (referencia de Ramificación y Poda)
-│   └── benchmark.py                   # Script de evaluación empírica de tiempos de ejecución y calidad
+│   ├── benchmark.py                   # Script de evaluación empírica de tiempos de ejecución y calidad
+│   └── benchmark_reporte.py           # Benchmark del reporte: 5 solvers, 5 repeticiones, mediana y oráculos
 │
 └── code/                              # Implementación C++ de Yoshua + documentación de la revisión
     ├── Adán_Pérez_Yoshua_Rameli 1.zip # ZIP original: fuentes, ejecutable y reporte individual
@@ -52,6 +58,15 @@ Los `.cpp` están descomprimidos en `code/` para compilarlos directamente:
 cd team-project/code
 g++ -std=c++17 -Wall -Wextra -O2 main.cpp voraz.cpp backtracking.cpp ramificacion_poda.cpp -o fd
 printf '5\n15 8 30 10 5\n' | ./fd
+```
+
+### Reporte comparativo de los algoritmos Python
+
+[Nuevo reporte](reporte/reporte_comparativo_python.md) y [su PDF](reporte/Reporte_Comparativo_Python.pdf), a nombre de Dante y Yoshua. Evalúa los cinco solvers de `fontanero_solvers.py` con semilla fija y 5 repeticiones: fuerza bruta, voraz SPT, vuelta atrás, regla de Smith y dos fontaneros en paralelo. Incluye tablas de tiempos reales, verificación exhaustiva de optimalidad, análisis de complejidad paso a paso y 4 figuras Mermaid. La evidencia cruda está en [`evidencia_benchmark.txt`](reporte/evidencia_benchmark.txt).
+
+```bash
+cd team-project/src && python3 benchmark_reporte.py > ../reporte/evidencia_benchmark.txt
+cd ../reporte && python3 compilar_reporte.py   # requiere pandoc, xelatex y npx
 ```
 
 ### Documentación del código C++ de Yoshua

@@ -1,0 +1,56 @@
+================================================================================================
+   BENCHMARK REPRODUCIBLE — PROBLEMA DEL FONTANERO DILIGENTE (PYTHON)
+================================================================================================
+Sistema operativo : Linux-7.1.5-76070105-generic-x86_64-with-glibc2.39
+Procesador        : x86_64
+Nucleos logicos   : 16
+Python            : 3.12.3
+Semilla           : 42   Repeticiones por celda: 5
+Medida            : mediana de time.perf_counter() sobre la llamada al solver
+================================================================================================
+
+TABLA 1. Problema base — objetivo W(pi) = suma de tiempos acumulados
+| n | Fuerza bruta (ms) | Vuelta Atras (ms) | Voraz SPT (ms) | Optimo verificado |
+|---:|---:|---:|---:|:---:|
+| 4 | 0.0290 | 0.0097 | 0.0030 | Si |
+| 5 | 0.1467 | 0.0143 | 0.0057 | Si |
+| 6 | 0.9765 | 0.0103 | 0.0036 | Si |
+| 8 | 68.863 | 0.0301 | 0.0045 | Si |
+| 10 | 2.002 s | 0.0072 | 0.0016 | Si |
+
+TABLA 2. Escalabilidad del problema base (solo algoritmos polinomiales)
+| n | Vuelta Atras (ms) | Voraz SPT (ms) | Costo optimo W(pi) |
+|---:|---:|---:|---:|
+| 20 | 0.0087 | 0.0026 | 9178.7 |
+| 30 | — | 0.0036 | 21389.4 |
+| 100 | — | 0.0118 | 203928.2 |
+| 1000 | — | 0.1417 | 21517102.2 |
+| 10000 | — | 2.240 | 2158881724.3 |
+| 100000 | — | 95.009 | 217391801553.3 |
+
+TABLA 3. Generalizaciones — objetivos distintos a W(pi)
+| n | Regla de Smith (ms) | 2 fontaneros (ms) | Costo Smith | Costo 2 fontaneros |
+|---:|---:|---:|---:|---:|
+| 4 | 0.000731 | 0.0017 | 1781.1 | 458.5 |
+| 5 | 0.000821 | 0.0014 | 1710.0 | 454.6 |
+| 6 | 0.000862 | 0.0016 | 2593.0 | 557.5 |
+| 8 | 0.0010 | 0.0018 | 5084.2 | 860.2 |
+| 10 | 0.0012 | 0.0021 | 8546.0 | 1722.4 |
+| 20 | 0.0022 | 0.0035 | 20571.8 | 4918.7 |
+| 30 | 0.0029 | 0.0049 | 53678.9 | 11178.1 |
+| 100 | 0.0098 | 0.0147 | 527718.2 | 103498.6 |
+| 1000 | 0.1136 | 0.1786 | 59018516.2 | 10774094.1 |
+| 10000 | 1.935 | 2.831 | — | — |
+| 100000 | 89.661 | 116.575 | — | — |
+
+TABLA 4. Verificacion de optimalidad por enumeracion exhaustiva
+| n | Smith = optimo (n! permutaciones) | 2 fontaneros = optimo (2^n asignaciones) |
+|---:|:---:|:---:|
+| 4 | Si | Si |
+| 5 | Si | Si |
+| 6 | Si | Si |
+| 7 | Si | Si |
+
+================================================================================================
+FIN DEL BENCHMARK
+================================================================================================
