@@ -29,7 +29,16 @@ team-project/
 │   ├── Reporte_Comparativo_Python.pdf # PDF generado con Pandoc + XeLaTeX
 │   ├── evidencia_benchmark.txt        # Transcripción real de la ejecución del benchmark
 │   ├── compilar_reporte.py            # Convierte Mermaid a PNG y compila el PDF
-│   └── diagramas/                     # Fuentes .mmd y PNG de las 4 figuras del reporte
+│   ├── diagramas/                     # Fuentes .mmd y PNG de las 4 figuras del reporte
+│   └── codigo_python/                 # Reporte y guías para exponer los solvers Python
+│       ├── REPORT.md                  # Reporte completo: 11 secciones, sin bitácora
+│       ├── Reporte_Codigo_Python.pdf  # PDF generado con 4 diagramas Mermaid
+│       ├── CODE.md                    # Código numerado de los dos archivos + índice de funciones
+│       ├── GUIA_ESTUDIO.md            # Preguntas y respuestas para la defensa
+│       ├── GUIA_DE_USO.md             # Comandos, guion de 6 minutos y fallos típicos
+│       ├── generate_code.py           # Regenera CODE.md desde las fuentes
+│       ├── compilar_reporte.py        # Regenera el PDF desde REPORT.md
+│       └── diagramas/                 # Fuentes .mmd y PNG del reporte de código
 │
 ├── presentacion/                      # Entregable 2: Material para la Exposición Oral (10%)
 │   ├── guion_y_diapositivas.md        # Estructura diapositiva por diapositiva con contenido y notas del orador
@@ -68,6 +77,10 @@ printf '5\n15 8 30 10 5\n' | ./fd
 cd team-project/src && python3 benchmark_reporte.py > ../reporte/evidencia_benchmark.txt
 cd ../reporte && python3 compilar_reporte.py   # requiere pandoc, xelatex y npx
 ```
+
+### Reporte y guías del código Python
+
+Nuevo conjunto en [`reporte/codigo_python/`](reporte/codigo_python/), preparado para **exponer los solvers de Python** siguiendo el estilo de los reportes de Sistemas Operativos II: [`REPORT.md`](reporte/codigo_python/REPORT.md) (11 secciones, con comandos de ejecución, salida real, fragmentos explicados, diagramas Mermaid y sin bitácora), [`CODE.md`](reporte/codigo_python/CODE.md) con el código numerado, [`GUIA_ESTUDIO.md`](reporte/codigo_python/GUIA_ESTUDIO.md) y [`GUIA_DE_USO.md`](reporte/codigo_python/GUIA_DE_USO.md) con el guion de 6 minutos. El PDF se regenera con `python3 compilar_reporte.py` dentro de esa carpeta.
 
 ### Documentación del código C++ de Yoshua
 

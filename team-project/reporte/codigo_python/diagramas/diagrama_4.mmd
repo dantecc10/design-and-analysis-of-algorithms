@@ -1,0 +1,8 @@
+flowchart TD
+    A[Enumerar las 2^n asignaciones] --> B[Agrupar tareas por cuadrilla]
+    B --> C[Ordenar cada cuadrilla por SPT]
+    C --> D[Acumular finalizaciones]
+    D --> E[Tomar el minimo]
+    E --> F{El solver alcanza el minimo}
+    F -->|Si| G[Validado]
+    F -->|No| H[Revisar oraculo y algoritmo]

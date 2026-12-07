@@ -1,0 +1,13 @@
+flowchart TD
+    A[Sembrar mejor con voraz] --> B[Calcular cota del prefijo]
+    B --> C{La cota alcanza al mejor costo}
+    C -->|Si| D[Poda de la rama]
+    C -->|No| E{La etapa llego a n}
+    E -->|Si| F[Calcular costo de la hoja]
+    F --> G{El costo es menor al mejor}
+    G -->|Si| H[Actualizar mejor]
+    G -->|No| I[Volver]
+    E -->|No| J[Probar cada candidato no visitado]
+    J --> B
+    H --> I
+    D --> I
